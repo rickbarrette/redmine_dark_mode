@@ -1,6 +1,6 @@
 # Redmine Dark Mode
 
-A dark mode for Redmine 7, in the colours of [Gitea](https://gitea.com)'s dark theme.
+A dark mode for Redmine 7, in the same colours as the shop's other apps (simple-aircraft-manager's dark theme: Tailwind slate with a sky-blue accent).
 
 ## Features
 
@@ -23,4 +23,4 @@ A dark mode for Redmine 7, in the colours of [Gitea](https://gitea.com)'s dark t
 
 ## Styling another plugin
 
-Dark mode sets `html.dark-mode`. A plugin that colours with Redmine's `--oc-*` variables gets dark mode for free; for hard-coded colours, add rules under `html.dark-mode` to `assets/stylesheets/dark_mode.css` (Plugins section).
+Dark mode sets `html.dark-mode`. A plugin that colours with Redmine's `--oc-*` variables gets dark mode for free; for hard-coded colours, add rules under `html.dark-mode` to `assets/stylesheets/dark_mode.css` (Plugins section), using the palette's `--dm-*` variables (`--dm-surface`, `--dm-card`, `--dm-border`, `--dm-text`, `--dm-muted`, `--dm-red`, …) rather than hex values, so a palette change reaches them too.

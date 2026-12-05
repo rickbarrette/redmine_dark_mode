@@ -15,145 +15,183 @@ html:not(.dark-mode) {
   color-scheme: light;
 }
 
-/* Dark palette: Gitea's dark theme colours (theme-gitea-dark.css) on Open Color's scales, where 0-2 are
-   backgrounds, 3-4 borders and 5-9 text. */
+/* Dark palette: simple-aircraft-manager's dark theme (Tailwind slate with a sky-blue accent), so the shop's apps
+   look alike. The --dm-* names are the palette; everything below uses them, so a colour changes in one place. */
+html.dark-mode {
+  --dm-top: #020618;          /* top bar (SAM's header, slate-950) */
+  --dm-header: #050c1b;       /* project header band (SAM's page) */
+  --dm-page: #050c1b;         /* sunken: code blocks, bars */
+  --dm-surface: #0f172b;      /* the page in Redmine: content, menus, dialogs (SAM's cards, slate-900) */
+  --dm-input: #0f172b;        /* fields: the card colour with a border, as in SAM */
+  --dm-card: #152034;         /* boxes on the page: issue box, panels, sidebar (dark slate-50) */
+  --dm-raised: #19253a;       /* buttons, read-only fields, subtotal rows (dark slate-100) */
+  --dm-hover: #233146;        /* hover (dark slate-200) */
+  --dm-border-soft: #233146;  /* row lines (dark slate-200) */
+  --dm-border: #3e4e65;       /* borders (dark slate-300) */
+  --dm-border-strong: #6a7c95;/* button borders (dark slate-400) */
+  --dm-muted: #899ab1;        /* hints, secondary labels (dark slate-500) */
+  --dm-text-3: #a8b6c8;       /* (dark slate-600) */
+  --dm-text-2: #cad5e2;       /* labels, totals (dark slate-700) */
+  --dm-text: #e2e8f0;         /* body text (dark slate-800) */
+  --dm-text-strong: #f1f5f9;  /* (dark slate-900) */
+  --dm-accent: #0069a8;       /* sky-700: primary buttons, selection; white text stays readable */
+  --dm-accent-hover: #0075bd;
+  --dm-blue: #74d4ff;         /* links and blue text (sky-300) */
+  --dm-blue-bg: #122843;
+  --dm-red: #ffa2a2;          /* error text (red-300) */
+  --dm-red-strong: #ff6467;   /* red marks and borders (red-400) */
+  --dm-red-bg: #2e2030;       /* red-500 at 14% over the page, as SAM tints */
+  --dm-red-bg-2: #3f2533;     /* ...at 22% */
+  --dm-red-border: #5c2b36;
+  --dm-green: #5ee9b5;        /* (emerald-300) */
+  --dm-green-bg: #112c37;
+  --dm-green-border: #0f4c48;
+  --dm-yellow: #ffdf20;       /* (yellow-300) */
+  --dm-yellow-bg: #2b2930;
+  --dm-yellow-border: #594433;
+  --dm-orange: #ffb86a;       /* (orange-300) */
+}
+
+/* Open Color, which Redmine colours with, on that palette: 0-2 backgrounds, 3-4 borders, 5-9 text. Grays are
+   SAM's dark slates; colours are Tailwind's (sky for blue, emerald for green, amber/yellow for yellow), tinted
+   onto the page for 0-4 the way SAM tints its badges, then 500 → 300 for 5-9. */
 html.dark-mode,
 html.dark-mode #top-menu .dropdown-content {
-  --oc-white: #1e1f20;
-  --oc-white-rgb: 30, 31, 32;
-  --oc-gray-0: #1b1c1e;
-  --oc-gray-1: #1f2124;
-  --oc-gray-2: #2c2e32;
-  --oc-gray-3: #35373c;
-  --oc-gray-4: #3f4248;
-  --oc-gray-5: #80858f;
-  --oc-gray-6: #969aa1;
-  --oc-gray-7: #aaadb4;
-  --oc-gray-8: #c0c2c7;
-  --oc-gray-9: #d2d4d8;
-  --oc-blue-0: #1b283a;
-  --oc-blue-1: #193450;
-  --oc-blue-2: #254f77;
-  --oc-blue-3: #2b5c8b;
-  --oc-blue-4: #31699f;
-  --oc-blue-5: #3876b3;
-  --oc-blue-6: #4183c4;
-  --oc-blue-7: #548fca;
-  --oc-blue-8: #7aa8d6;
-  --oc-blue-9: #8db5dc;
-  --oc-indigo-0: #18191b;
-  --oc-indigo-1: #2c2e32;
-  --oc-indigo-2: #35373c;
-  --oc-indigo-3: #2b5c8b;
-  --oc-indigo-4: #31699f;
-  --oc-indigo-5: #4183c4;
-  --oc-indigo-6: #4183c4;
-  --oc-indigo-7: #548fca;
-  --oc-indigo-8: #7aa8d6;
-  --oc-indigo-9: #8db5dc;
-  --oc-green-0: #1c3329;
-  --oc-green-1: #203224;
-  --oc-green-2: #225633;
-  --oc-green-3: #2d6a3e;
-  --oc-green-4: #3d7f4a;
-  --oc-green-5: #7a9e55;
-  --oc-green-6: #87ab63;
-  --oc-green-7: #3fb950;
-  --oc-green-8: #56c066;
-  --oc-green-9: #7ad08a;
-  --oc-red-0: #322226;
-  --oc-red-1: #301e1e;
-  --oc-red-2: #763232;
-  --oc-red-3: #8f3a3a;
-  --oc-red-4: #a84040;
-  --oc-red-5: #c23636;
-  --oc-red-6: #cc4848;
-  --oc-red-7: #d15a5a;
-  --oc-red-8: #f85149;
-  --oc-red-9: #ff7b72;
-  --oc-yellow-0: #26272a;
-  --oc-yellow-1: #342e1f;
-  --oc-yellow-2: #443a27;
-  --oc-yellow-3: #5f481a;
-  --oc-yellow-4: #9a740a;
-  --oc-yellow-5: #b88a03;
-  --oc-yellow-6: #cc9903;
-  --oc-yellow-7: #eaaf03;
-  --oc-yellow-8: #d29922;
-  --oc-yellow-9: #e3b341;
-  --oc-orange-0: #35261c;
-  --oc-orange-1: #45301f;
-  --oc-orange-2: #6b3d1c;
-  --oc-orange-3: #8a4a18;
-  --oc-orange-4: #a85212;
-  --oc-orange-5: #cc580c;
-  --oc-orange-6: #f38236;
-  --oc-orange-7: #f6a066;
-  --oc-orange-8: #f8b48a;
-  --oc-orange-9: #fac8a8;
-  --oc-grape-0: #2d2035;
-  --oc-grape-1: #3a2645;
-  --oc-grape-2: #523163;
-  --oc-grape-3: #6c3d84;
-  --oc-grape-4: #8a4aa8;
-  --oc-grape-5: #a742c9;
-  --oc-grape-6: #b259d0;
-  --oc-grape-7: #ba6ad5;
-  --oc-grape-8: #c98be0;
-  --oc-grape-9: #d9aceb;
-  --oc-cyan-0: #182c30;
-  --oc-cyan-1: #1b3a3f;
-  --oc-cyan-2: #1f5059;
-  --oc-cyan-3: #246873;
-  --oc-cyan-4: #2a808d;
-  --oc-cyan-5: #3098a6;
-  --oc-cyan-6: #3aa9b8;
-  --oc-cyan-7: #5cbac6;
-  --oc-cyan-8: #85cdd6;
-  --oc-cyan-9: #ade0e6;
-  --oc-violet-0: #2d2035;
-  --oc-violet-1: #3a2645;
-  --oc-violet-2: #523163;
-  --oc-violet-3: #6c3d84;
-  --oc-violet-4: #8a4aa8;
-  --oc-violet-5: #a742c9;
-  --oc-violet-6: #b259d0;
-  --oc-violet-7: #ba6ad5;
-  --oc-violet-8: #c98be0;
-  --oc-violet-9: #d9aceb;
-  --oc-pink-0: #322226;
-  --oc-pink-1: #301e1e;
-  --oc-pink-2: #763232;
-  --oc-pink-3: #8f3a3a;
-  --oc-pink-4: #a84040;
-  --oc-pink-5: #c23636;
-  --oc-pink-6: #cc4848;
-  --oc-pink-7: #d15a5a;
-  --oc-pink-8: #f85149;
-  --oc-pink-9: #ff7b72;
-  --oc-teal-0: #182c30;
-  --oc-teal-1: #1b3a3f;
-  --oc-teal-2: #1f5059;
-  --oc-teal-3: #246873;
-  --oc-teal-4: #2a808d;
-  --oc-teal-5: #3098a6;
-  --oc-teal-6: #3aa9b8;
-  --oc-teal-7: #5cbac6;
-  --oc-teal-8: #85cdd6;
-  --oc-teal-9: #ade0e6;
-  --oc-lime-0: #1c3329;
-  --oc-lime-1: #203224;
-  --oc-lime-2: #225633;
-  --oc-lime-3: #2d6a3e;
-  --oc-lime-4: #3d7f4a;
-  --oc-lime-5: #7a9e55;
-  --oc-lime-6: #87ab63;
-  --oc-lime-7: #3fb950;
-  --oc-lime-8: #56c066;
-  --oc-lime-9: #7ad08a;
-  --color-current-marker: #4183c4;
-  --color-top-menu-background: #18191b;
-  --color-header-background: #1b283a;
+  --oc-white: var(--dm-surface);
+  --oc-white-rgb: 15, 23, 43;
+  --oc-gray-0: #152034;
+  --oc-gray-1: #19253a;
+  --oc-gray-2: #1e2b40;
+  --oc-gray-3: #233146;
+  --oc-gray-4: #3e4e65;
+  --oc-gray-5: #6a7c95;
+  --oc-gray-6: #899ab1;
+  --oc-gray-7: #a8b6c8;
+  --oc-gray-8: #cad5e2;
+  --oc-gray-9: #e2e8f0;
+  --oc-blue-0: #122843;
+  --oc-blue-1: #133352;
+  --oc-blue-2: #12446b;
+  --oc-blue-3: #0c5684;
+  --oc-blue-4: #006ba1;
+  --oc-blue-5: #00a6f4;
+  --oc-blue-6: #00b1fa;
+  --oc-blue-7: #00bcff;
+  --oc-blue-8: #49c8ff;
+  --oc-blue-9: #74d4ff;
+  --oc-indigo-0: #050c1b;
+  --oc-indigo-1: #19253a;
+  --oc-indigo-2: #233146;
+  --oc-indigo-3: #0c5684;
+  --oc-indigo-4: #006ba1;
+  --oc-indigo-5: #00a6f4;
+  --oc-indigo-6: #00b1fa;
+  --oc-indigo-7: #00bcff;
+  --oc-indigo-8: #49c8ff;
+  --oc-indigo-9: #74d4ff;
+  --oc-green-0: #112c37;
+  --oc-green-1: #11383e;
+  --oc-green-2: #0f4c48;
+  --oc-green-3: #066153;
+  --oc-green-4: #00795e;
+  --oc-green-5: #00bc7d;
+  --oc-green-6: #00c887;
+  --oc-green-7: #00d492;
+  --oc-green-8: #33dfa3;
+  --oc-green-9: #5ee9b5;
+  --oc-red-0: #2e2030;
+  --oc-red-1: #3f2533;
+  --oc-red-2: #5c2b36;
+  --oc-red-3: #7a2f39;
+  --oc-red-4: #9b323a;
+  --oc-red-5: #fb2c36;
+  --oc-red-6: #fe4c50;
+  --oc-red-7: #ff6467;
+  --oc-red-8: #ff8585;
+  --oc-red-9: #ffa2a2;
+  --oc-yellow-0: #2b2930;
+  --oc-yellow-1: #3c3332;
+  --oc-yellow-2: #594433;
+  --oc-yellow-3: #785431;
+  --oc-yellow-4: #9a6729;
+  --oc-yellow-5: #fe9a00;
+  --oc-yellow-6: #ffaa00;
+  --oc-yellow-7: #ffb900;
+  --oc-yellow-8: #ffcd00;
+  --oc-yellow-9: #ffdf20;
+  --oc-orange-0: #2d252f;
+  --oc-orange-1: #3f2c30;
+  --oc-orange-2: #5d3731;
+  --oc-orange-3: #7c422f;
+  --oc-orange-4: #9f4d29;
+  --oc-orange-5: #ff6900;
+  --oc-orange-6: #ff7900;
+  --oc-orange-7: #ff8904;
+  --oc-orange-8: #ffa146;
+  --oc-orange-9: #ffb86a;
+  --oc-grape-0: #231f45;
+  --oc-grape-1: #2f2455;
+  --oc-grape-2: #422b70;
+  --oc-grape-3: #56318c;
+  --oc-grape-4: #6d37ac;
+  --oc-grape-5: #ad46ff;
+  --oc-grape-6: #b763ff;
+  --oc-grape-7: #c27aff;
+  --oc-grape-8: #ce97ff;
+  --oc-grape-9: #dab2ff;
+  --oc-cyan-0: #122a41;
+  --oc-cyan-1: #13364d;
+  --oc-cyan-2: #114a63;
+  --oc-cyan-3: #095e7a;
+  --oc-cyan-4: #007693;
+  --oc-cyan-5: #00b8db;
+  --oc-cyan-6: #00c5e7;
+  --oc-cyan-7: #00d3f2;
+  --oc-cyan-8: #17def8;
+  --oc-cyan-9: #53eafd;
+  --oc-violet-0: #1e2045;
+  --oc-violet-1: #282555;
+  --oc-violet-2: #372c70;
+  --oc-violet-3: #48348c;
+  --oc-violet-4: #5a3cac;
+  --oc-violet-5: #8e51ff;
+  --oc-violet-6: #9a6cff;
+  --oc-violet-7: #a684ff;
+  --oc-violet-8: #b59cff;
+  --oc-violet-9: #c4b4ff;
+  --oc-pink-0: #2d1f39;
+  --oc-pink-1: #3e2442;
+  --oc-pink-2: #5b2a50;
+  --oc-pink-3: #782e5e;
+  --oc-pink-4: #99326e;
+  --oc-pink-5: #f6339a;
+  --oc-pink-6: #f94ea8;
+  --oc-pink-7: #fb64b6;
+  --oc-pink-8: #fd86c6;
+  --oc-pink-9: #fda5d5;
+  --oc-teal-0: #122b3b;
+  --oc-teal-1: #133744;
+  --oc-teal-2: #114b54;
+  --oc-teal-3: #0a6064;
+  --oc-teal-4: #007875;
+  --oc-teal-5: #00bba7;
+  --oc-teal-6: #00c8b2;
+  --oc-teal-7: #00d5be;
+  --oc-teal-8: #11e1c9;
+  --oc-teal-9: #46ecd5;
+  --oc-lime-0: #1a2e31;
+  --oc-lime-1: #213c33;
+  --oc-lime-2: #2f5234;
+  --oc-lime-3: #3d6a33;
+  --oc-lime-4: #4d842c;
+  --oc-lime-5: #7ccf00;
+  --oc-lime-6: #8bda00;
+  --oc-lime-7: #9ae600;
+  --oc-lime-8: #aaed28;
+  --oc-lime-9: #bbf451;
+  --color-current-marker: var(--dm-accent);
+  --color-top-menu-background: var(--dm-top);
+  --color-header-background: var(--dm-header);
 }
 
 /* The header and top bar keep light text: their light colours are put back there */
@@ -173,11 +211,11 @@ html.dark-mode #header .drdn-content,
 html.dark-mode #header .drdn-trigger,
 html.dark-mode #header input,
 html.dark-mode #header select {
-  --oc-white: #1e1f20;
-  --oc-white-rgb: 30, 31, 32;
-  --oc-gray-0: #1b1c1e;
-  --oc-gray-1: #1f2124;
-  --oc-gray-2: #2c2e32;
+  --oc-white: var(--dm-surface);
+  --oc-white-rgb: 15, 23, 43;
+  --oc-gray-0: #152034;
+  --oc-gray-1: #19253a;
+  --oc-gray-2: #1e2b40;
 }
 
 
@@ -210,25 +248,25 @@ html.dark-mode div.tabs-buttons { background: var(--oc-white); }
    never pictures); the background and border are set so they come out as the dark ones after inverting */
 html.dark-mode .jstElements button {
   filter: invert(1);
-  background-color: #e4e3e1;
-  border-color: #c0bdb7;
-  color: #2d2b27;
+  background-color: #e6dac5;
+  border-color: #c1b19a;
+  color: #1d170f;
 }
-html.dark-mode .jstElements button:hover { background-color: #cac8c3; border-color: #a19d95; }
-html.dark-mode .jstElements .jstb_pre::before { color: #2d2b27; }
+html.dark-mode .jstElements button:hover { background-color: #dcceb9; border-color: #95836a; }
+html.dark-mode .jstElements .jstb_pre::before { color: #1d170f; }
 
 /* jQuery UI: autocomplete lists, menus, dialogs and tooltips */
-html.dark-mode :is(.ui-widget-content, .ui-widget.ui-widget-content) { background: #191a1c; color: #d2d4d8; border-color: #3f4248; }
-html.dark-mode .ui-widget-content a { color: #d2d4d8; }
-html.dark-mode .ui-widget-header { background: #1b1c1e; color: #d2d4d8; border-color: #3f4248; }
-html.dark-mode :is(.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default, .ui-button) { background: #2c2e32; color: #d2d4d8; border-color: #3f4248; }
-html.dark-mode :is(.ui-state-hover, .ui-widget-content .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-button:hover) { background: #35373c; color: #f8f8f8; border-color: #5e626a; }
-html.dark-mode :is(.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active) { background: #4183c4; border-color: #4183c4; color: #fff; }
-html.dark-mode .ui-menu .ui-state-active :is(.item-sku, .item-description, .qbo-item-option-meta) { color: #e3ecf7; }
-html.dark-mode :is(.ui-state-highlight, .ui-widget-content .ui-state-highlight) { background: #342e1f; color: #e3b341; border-color: #5f481a; }
-html.dark-mode :is(.ui-state-error, .ui-widget-content .ui-state-error) { background: #322226; color: #ff7b72; border-color: #763232; }
-html.dark-mode :is(.ui-tooltip, .ui-tooltip.ui-widget-content) { background: #2b2e33; color: #d2d4d8; border: 1px solid #3f4248; }
-html.dark-mode .item-description { color: #969aa1; }
+html.dark-mode :is(.ui-widget-content, .ui-widget.ui-widget-content) { background: var(--dm-card); color: var(--dm-text); border-color: var(--dm-border); }
+html.dark-mode .ui-widget-content a { color: var(--dm-text); }
+html.dark-mode .ui-widget-header { background: var(--dm-card); color: var(--dm-text); border-color: var(--dm-border); }
+html.dark-mode :is(.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default, .ui-button) { background: var(--dm-raised); color: var(--dm-text); border-color: var(--dm-border); }
+html.dark-mode :is(.ui-state-hover, .ui-widget-content .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-button:hover) { background: var(--dm-hover); color: var(--dm-text-strong); border-color: var(--dm-border-strong); }
+html.dark-mode :is(.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active) { background: var(--dm-accent); border-color: var(--dm-accent); color: #fff; }
+html.dark-mode .ui-menu .ui-state-active :is(.item-sku, .item-description, .qbo-item-option-meta) { color: var(--dm-text-strong); }
+html.dark-mode :is(.ui-state-highlight, .ui-widget-content .ui-state-highlight) { background: var(--dm-yellow-bg); color: var(--dm-yellow); border-color: var(--dm-yellow-border); }
+html.dark-mode :is(.ui-state-error, .ui-widget-content .ui-state-error) { background: var(--dm-red-bg); color: var(--dm-red); border-color: var(--dm-red-border); }
+html.dark-mode :is(.ui-tooltip, .ui-tooltip.ui-widget-content) { background: var(--dm-raised); color: var(--dm-text); border: 1px solid var(--dm-border); }
+html.dark-mode .item-description { color: var(--dm-muted); }
 
 /* The dark mode toggle in the top bar */
 /* Kept beside the avatar, on one line, whatever the top bar's layout */
@@ -276,28 +314,28 @@ html.dark-mode .item-description { color: #969aa1; }
   }
 }
 
-/* Issue boxes and other cards: Gitea's card colour instead of Redmine's pale yellow */
-html.dark-mode div.issue { background: #191a1c; border-color: #3f4248; }
+/* Issue boxes and other cards: the card colour instead of Redmine's pale yellow */
+html.dark-mode div.issue { background: var(--dm-card); border-color: var(--dm-border); }
 
-/* Messages: Gitea's warning, error and success colours (core uses its darkest pink for warning text) */
-html.dark-mode :is(div.flash.warning, .conflict, .nodata, .warning) { background-color: #342e1f; border-color: #5f481a; color: #e3b341; }
-html.dark-mode :is(div.flash.error, #errorExplanation) { background-color: #322226; border-color: #763232; color: #ff7b72; }
-html.dark-mode div.flash.notice { background-color: #1c3329; border-color: #225633; color: #3fb950; }
+/* Messages: SAM's tinted warning, error and success colours (core uses its darkest pink for warning text) */
+html.dark-mode :is(div.flash.warning, .conflict, .nodata, .warning) { background-color: var(--dm-yellow-bg); border-color: var(--dm-yellow-border); color: var(--dm-yellow); }
+html.dark-mode :is(div.flash.error, #errorExplanation) { background-color: var(--dm-red-bg); border-color: var(--dm-red-border); color: var(--dm-red); }
+html.dark-mode div.flash.notice { background-color: var(--dm-green-bg); border-color: var(--dm-green-border); color: var(--dm-green); }
 
-/* Fields: Gitea's input colour, a little darker than the page */
+/* Fields: the card colour with a border, as in SAM */
 /* (:where keeps this weaker than plugins' own field styles, e.g. the estimate editor's borderless lines) */
-html.dark-mode :where(input, select, textarea):where(:not([type=checkbox], [type=radio], [type=submit], [type=button])) { background-color: #191a1c; }
+html.dark-mode :where(input, select, textarea):where(:not([type=checkbox], [type=radio], [type=submit], [type=button])) { background-color: var(--dm-input); }
 
 /* Code: a dark version of Rouge's colourful style */
 html.dark-mode .syntaxhl,
-html.dark-mode div.wiki pre .syntaxhl { background: #161718; color: #d2d4d8; }
-html.dark-mode .syntaxhl .hll { background-color: #3a3a24; }
+html.dark-mode div.wiki pre .syntaxhl { background: var(--dm-page); color: var(--dm-text); }
+html.dark-mode .syntaxhl .hll { background-color: var(--dm-yellow-bg); }
 html.dark-mode .syntaxhl :is(.c, .c1, .cm, .cs, .ch, .cd) { color: #8b949e; }
 html.dark-mode .syntaxhl .cp { color: #d2a8ff; }
 html.dark-mode .syntaxhl .err { color: #ffa198; background-color: #5a1e1e; }
 html.dark-mode .syntaxhl :is(.k, .kc, .kd, .kn, .kp, .kr, .ow) { color: #7ee787; }
 html.dark-mode .syntaxhl .kt { color: #79c0ff; }
-html.dark-mode .syntaxhl .o { color: #d2d4d8; }
+html.dark-mode .syntaxhl .o { color: var(--dm-text); }
 html.dark-mode .syntaxhl :is(.s, .s1, .s2, .sb, .sc, .sd, .sh, .dl) { color: #a5d6ff; }
 html.dark-mode .syntaxhl :is(.se, .si, .sx) { color: #ffa657; }
 html.dark-mode .syntaxhl .sr { color: #7ee787; }
@@ -325,154 +363,153 @@ html.dark-mode :is(.glightbox-container, .goverlay) {
 }
 
 /* ------------------------------------------------------------------ Plugins
-   Colours they hard-code, in the same dark palette:
-     page #1e1f20, raised #191a1c / #2c2e32, borders #35373c / #3f4248, text #d2d4d8 / #c0c2c7, muted #969aa1 */
+   Colours they hard-code, in the same --dm-* palette */
 
 /* redmine_qbo: estimate and invoice editor */
-html.dark-mode .qbo-estimate { --qbo-border: #3f4248; --qbo-muted: #969aa1; --qbo-bar: #111215; }
-html.dark-mode .qbo-estimate-sheet { background: #1e1f20; border-color: #35373c; }
+html.dark-mode .qbo-estimate { --qbo-border: var(--dm-border); --qbo-muted: var(--dm-muted); --qbo-bar: var(--dm-top); }
+html.dark-mode .qbo-estimate-sheet { background: var(--dm-surface); border-color: var(--dm-border-soft); }
 html.dark-mode .qbo-field :is(label, .qbo-label),
-html.dark-mode :is(.qbo-address, .qbo-estimate-amount-value, .qbo-estimate-totals th, .qbo-estimate-lines td.qbo-line-subtotal-label) { color: #c0c2c7; }
-html.dark-mode .qbo-field :is(input[type=text], input[type=date], textarea) { background: #191a1c; color: #d2d4d8; }
-html.dark-mode .qbo-field :is(input[readonly], input[disabled]) { background: #2c2e32; color: #c0c2c7; }
+html.dark-mode :is(.qbo-address, .qbo-estimate-amount-value, .qbo-estimate-totals th, .qbo-estimate-lines td.qbo-line-subtotal-label) { color: var(--dm-text-2); }
+html.dark-mode .qbo-field :is(input[type=text], input[type=date], textarea) { background: var(--dm-input); color: var(--dm-text); }
+html.dark-mode .qbo-field :is(input[readonly], input[disabled]) { background: var(--dm-raised); color: var(--dm-text-2); }
 /* Locked estimates/invoices: their disabled boxes keep readable text */
-html.dark-mode .qbo-estimate-sheet[disabled] :is(input, textarea, select) { color: #c0c2c7; -webkit-text-fill-color: #c0c2c7; }
-html.dark-mode .qbo-estimate-lines th { border-bottom-color: #3f4248; }
-html.dark-mode .qbo-estimate-lines td { border-bottom-color: #35373c; }
-html.dark-mode .qbo-estimate-lines :is(input[type=text], textarea) { color: #d2d4d8; }
-html.dark-mode .qbo-estimate-lines :is(tr:hover, tr:focus-within) :is(input[type=text], textarea) { background: #191a1c; }
-html.dark-mode .qbo-line-subtotal td { background: #2c2e32; }
-html.dark-mode .qbo-line.qbo-line-unmatched .qbo-line-item-name { background: #322226 !important; }
-html.dark-mode .qbo-line.ui-sortable-helper { background: #191a1c; }
-html.dark-mode .qbo-line-placeholder td { background: #1c3329; }
-html.dark-mode .qbo-line-time .qbo-line-time-badge { background: #1b283a; color: #7aa8d6; }
-html.dark-mode .qbo-import-panel { background: #191a1c; border-color: #35373c; }
-html.dark-mode .qbo-import-table { background: #1e1f20; }
-html.dark-mode .qbo-import-table th { border-bottom-color: #3f4248; }
-html.dark-mode .qbo-import-table td { border-bottom-color: #35373c; }
-html.dark-mode .qbo-estimate-totals .qbo-estimate-total :is(th, td) { border-top-color: #3f4248; }
-html.dark-mode .qbo-estimate .qbo-button { background: #2c2e32; color: #d2d4d8; border-color: #5e626a; }
-html.dark-mode .qbo-estimate .qbo-button:hover { background: #35373c; }
+html.dark-mode .qbo-estimate-sheet[disabled] :is(input, textarea, select) { color: var(--dm-text-2); -webkit-text-fill-color: var(--dm-text-2); }
+html.dark-mode .qbo-estimate-lines th { border-bottom-color: var(--dm-border); }
+html.dark-mode .qbo-estimate-lines td { border-bottom-color: var(--dm-border-soft); }
+html.dark-mode .qbo-estimate-lines :is(input[type=text], textarea) { color: var(--dm-text); }
+html.dark-mode .qbo-estimate-lines :is(tr:hover, tr:focus-within) :is(input[type=text], textarea) { background: var(--dm-card); }
+html.dark-mode .qbo-line-subtotal td { background: var(--dm-raised); }
+html.dark-mode .qbo-line.qbo-line-unmatched .qbo-line-item-name { background: var(--dm-red-bg) !important; }
+html.dark-mode .qbo-line.ui-sortable-helper { background: var(--dm-card); }
+html.dark-mode .qbo-line-placeholder td { background: var(--dm-green-bg); }
+html.dark-mode .qbo-line-time .qbo-line-time-badge { background: var(--dm-blue-bg); color: var(--dm-blue); }
+html.dark-mode .qbo-import-panel { background: var(--dm-card); border-color: var(--dm-border-soft); }
+html.dark-mode .qbo-import-table { background: var(--dm-surface); }
+html.dark-mode .qbo-import-table th { border-bottom-color: var(--dm-border); }
+html.dark-mode .qbo-import-table td { border-bottom-color: var(--dm-border-soft); }
+html.dark-mode .qbo-estimate-totals .qbo-estimate-total :is(th, td) { border-top-color: var(--dm-border); }
+html.dark-mode .qbo-estimate .qbo-button { background: var(--dm-raised); color: var(--dm-text); border-color: var(--dm-border-strong); }
+html.dark-mode .qbo-estimate .qbo-button:hover { background: var(--dm-hover); }
 html.dark-mode .qbo-estimate .qbo-button-dark { background: transparent; color: #fff; border-color: #fff; }
 html.dark-mode .qbo-estimate .qbo-button-primary { background: var(--qbo-green); border-color: var(--qbo-green); color: #fff; }
 html.dark-mode .qbo-estimate .qbo-button-primary:hover { background: var(--qbo-green-dark); border-color: var(--qbo-green-dark); }
 
 /* redmine_qbo: the business report's charts read these (lighter grid lines and labels than Chart.js' own) */
-html.dark-mode { --qbo-chart-grid: rgba(255, 255, 255, 0.14); --qbo-chart-text: #aaadb4; }
+html.dark-mode { --qbo-chart-grid: rgba(255, 255, 255, 0.14); --qbo-chart-text: var(--dm-text-3); }
 
 /* redmine_qbo: estimate and invoice status badges, and the report's cost badges */
-html.dark-mode :is(.qbo-estimate-status, .qbo-cpi) { background: #35373c; color: #c0c2c7; }
-html.dark-mode :is(.qbo-estimate-status-sent, .qbo-estimate-status-accepted, .qbo-invoice-status-paid, .qbo-cpi-good) { background: #1c3329; color: #3fb950; }
-html.dark-mode :is(.qbo-estimate-status-closed, .qbo-estimate-status-converted, .qbo-invoice-status-open) { background: #1b283a; color: #7aa8d6; }
-html.dark-mode :is(.qbo-estimate-status-rejected, .qbo-invoice-status-overdue, .qbo-cpi-poor) { background: #322226; color: #ff7b72; }
-html.dark-mode :is(.qbo-invoice-status-partial, .qbo-cpi-under) { background: #342e1f; color: #e3b341; }
-html.dark-mode .qbo-invoice-status-voided { background: #35373c; color: #969aa1; }
-html.dark-mode .qbo-report-range { color: #969aa1; }
-html.dark-mode table.qbo-report-months .hours-start { border-left-color: #3f4248; }
-html.dark-mode :is(table.qbo-report-months, table.qbo-payments) tfoot td { border-top-color: #3f4248; }
-html.dark-mode .qbo-sync-busy { color: #f6a066; }
+html.dark-mode :is(.qbo-estimate-status, .qbo-cpi) { background: var(--dm-hover); color: var(--dm-text-2); }
+html.dark-mode :is(.qbo-estimate-status-sent, .qbo-estimate-status-accepted, .qbo-invoice-status-paid, .qbo-cpi-good) { background: var(--dm-green-bg); color: var(--dm-green); }
+html.dark-mode :is(.qbo-estimate-status-closed, .qbo-estimate-status-converted, .qbo-invoice-status-open) { background: var(--dm-blue-bg); color: var(--dm-blue); }
+html.dark-mode :is(.qbo-estimate-status-rejected, .qbo-invoice-status-overdue, .qbo-cpi-poor) { background: var(--dm-red-bg); color: var(--dm-red); }
+html.dark-mode :is(.qbo-invoice-status-partial, .qbo-cpi-under) { background: var(--dm-yellow-bg); color: var(--dm-yellow); }
+html.dark-mode .qbo-invoice-status-voided { background: var(--dm-hover); color: var(--dm-muted); }
+html.dark-mode .qbo-report-range { color: var(--dm-muted); }
+html.dark-mode table.qbo-report-months .hours-start { border-left-color: var(--dm-border); }
+html.dark-mode :is(table.qbo-report-months, table.qbo-payments) tfoot td { border-top-color: var(--dm-border); }
+html.dark-mode .qbo-sync-busy { color: var(--dm-orange); }
 
 /* redmine_qbo_lineitems */
-html.dark-mode :is(.line-items-sheet, .line-items-table) { --li-border: #3f4248; --li-muted: #969aa1; --li-text: #c0c2c7; }
-html.dark-mode .line-items-sheet { background: #1e1f20; }
-html.dark-mode .line-items-editor th { border-bottom-color: #3f4248; }
-html.dark-mode .line-items-editor td { border-bottom-color: #35373c; }
-html.dark-mode .line-items-editor :is(input[type=text], input[type=number]) { color: #d2d4d8; }
-html.dark-mode .line-items-editor :is(tr:hover, tr:focus-within) input { background: #191a1c; }
-html.dark-mode .line-items-button { background: #2c2e32; color: #d2d4d8; border-color: #5e626a; }
-html.dark-mode .line-items-button:hover { background: #35373c; }
-html.dark-mode .line-items-totals :is(th, td) { border-top-color: #3f4248; }
+html.dark-mode :is(.line-items-sheet, .line-items-table) { --li-border: var(--dm-border); --li-muted: var(--dm-muted); --li-text: var(--dm-text-2); }
+html.dark-mode .line-items-sheet { background: var(--dm-surface); }
+html.dark-mode .line-items-editor th { border-bottom-color: var(--dm-border); }
+html.dark-mode .line-items-editor td { border-bottom-color: var(--dm-border-soft); }
+html.dark-mode .line-items-editor :is(input[type=text], input[type=number]) { color: var(--dm-text); }
+html.dark-mode .line-items-editor :is(tr:hover, tr:focus-within) input { background: var(--dm-card); }
+html.dark-mode .line-items-button { background: var(--dm-raised); color: var(--dm-text); border-color: var(--dm-border-strong); }
+html.dark-mode .line-items-button:hover { background: var(--dm-hover); }
+html.dark-mode .line-items-totals :is(th, td) { border-top-color: var(--dm-border); }
 html.dark-mode .line-items-editor tr.billed td,
-html.dark-mode .line-items-editor tr.billed { background: #2c2e32; }
-html.dark-mode .line-item-billed-badge { background: #1c3329; color: #3fb950; }
-html.dark-mode .item-sku { color: #aaadb4; }
+html.dark-mode .line-items-editor tr.billed { background: var(--dm-raised); }
+html.dark-mode .line-item-billed-badge { background: var(--dm-green-bg); color: var(--dm-green); }
+html.dark-mode .item-sku { color: var(--dm-text-3); }
 @media screen and (max-width: 699px) {
-  html.dark-mode .line-items-editor :is(input[type=text], input[type=number]):not([disabled]) { background: #191a1c; }
+  html.dark-mode .line-items-editor :is(input[type=text], input[type=number]):not([disabled]) { background: var(--dm-card); }
 }
 
 /* redmine_qbo_calendar: appointment blocks and badges take their status colour, mixed into the dark page */
 html.dark-mode :is(.appointment-block, .appointment-block:hover, .appointment-block.open) {
-  background: color-mix(in srgb, var(--status-color, #1fc0ff) 18%, #1e1f20) !important;
-  border-color: color-mix(in srgb, var(--status-color, #1fc0ff) 45%, #1e1f20) !important;
+  background: color-mix(in srgb, var(--status-color, #1fc0ff) 18%, var(--dm-surface)) !important;
+  border-color: color-mix(in srgb, var(--status-color, #1fc0ff) 45%, var(--dm-surface)) !important;
 }
-html.dark-mode .appointment-block .appointment-divider { border-top-color: color-mix(in srgb, var(--status-color, #1fc0ff) 35%, #1e1f20) !important; }
+html.dark-mode .appointment-block .appointment-divider { border-top-color: color-mix(in srgb, var(--status-color, #1fc0ff) 35%, var(--dm-surface)) !important; }
 html.dark-mode :is(.appointment-block .tip, .appointment-block:hover .tip, .appointment-block.open .tip) {
-  background: #191a1c !important;
-  border-color: color-mix(in srgb, var(--status-color, #1fc0ff) 55%, #191a1c) !important;
+  background: var(--dm-card) !important;
+  border-color: color-mix(in srgb, var(--status-color, #1fc0ff) 55%, var(--dm-card)) !important;
 }
-html.dark-mode :is(.appointment-link, .appointment-detail) { color: #d2d4d8; }
-html.dark-mode .appointment-meta { color: #c0c2c7; }
-html.dark-mode .appointment-block .tip :is(.subtitle, table.attributes th, .description) { color: #aaadb4; }
-html.dark-mode .appointment-block .tip table.attributes td { color: #d2d4d8; }
-html.dark-mode .appointment-block .tip hr { border-top-color: #35373c; }
+html.dark-mode :is(.appointment-link, .appointment-detail) { color: var(--dm-text); }
+html.dark-mode .appointment-meta { color: var(--dm-text-2); }
+html.dark-mode .appointment-block .tip :is(.subtitle, table.attributes th, .description) { color: var(--dm-text-3); }
+html.dark-mode .appointment-block .tip table.attributes td { color: var(--dm-text); }
+html.dark-mode .appointment-block .tip hr { border-top-color: var(--dm-border-soft); }
 html.dark-mode :is(.appointment-block.call-out, .appointment-block.call-out:hover, .appointment-block.call-out.open) {
-  background: repeating-linear-gradient(-45deg, #3a2022, #3a2022 6px, #47262a 6px, #47262a 12px) !important;
-  border-color: #e5554a !important;
+  background: repeating-linear-gradient(-45deg, var(--dm-red-bg), var(--dm-red-bg) 6px, var(--dm-red-bg-2) 6px, var(--dm-red-bg-2) 12px) !important;
+  border-color: var(--dm-red-strong) !important;
 }
-html.dark-mode .appointment-block.call-out .appointment-bar { background-color: #e5554a !important; }
-html.dark-mode .appointment-block.call-out .appointment-divider { border-top-color: #6b2e30 !important; }
-html.dark-mode .appointment-block.call-out .tip { background: #191a1c !important; border-color: #e5554a !important; }
-html.dark-mode .appointment-block.call-out .appointment-call-out-label { color: #ff7b72; }
+html.dark-mode .appointment-block.call-out .appointment-bar { background-color: var(--dm-red-strong) !important; }
+html.dark-mode .appointment-block.call-out .appointment-divider { border-top-color: var(--dm-red-border) !important; }
+html.dark-mode .appointment-block.call-out .tip { background: var(--dm-card) !important; border-color: var(--dm-red-strong) !important; }
+html.dark-mode .appointment-block.call-out .appointment-call-out-label { color: var(--dm-red); }
 html.dark-mode :is(.status-badge, .quick-status-btn, .status-key-badge) {
-  background-color: color-mix(in srgb, var(--status-color, #8d9096) 22%, #1e1f20) !important;
-  border-color: color-mix(in srgb, var(--status-color, #8d9096) 55%, #1e1f20) !important;
-  color: color-mix(in srgb, var(--status-color, #8d9096) 55%, #fff) !important;
+  background-color: color-mix(in srgb, var(--status-color, var(--dm-muted)) 22%, var(--dm-surface)) !important;
+  border-color: color-mix(in srgb, var(--status-color, var(--dm-muted)) 55%, var(--dm-surface)) !important;
+  color: color-mix(in srgb, var(--status-color, var(--dm-muted)) 55%, #fff) !important;
 }
 html.dark-mode :is(.status-badge.status-call-out, .status-key-badge.status-call-out) {
-  background: repeating-linear-gradient(-45deg, #3a2022, #3a2022 4px, #47262a 4px, #47262a 8px) !important;
-  border-color: #e5554a !important;
-  color: #ff7b72 !important;
+  background: repeating-linear-gradient(-45deg, var(--dm-red-bg), var(--dm-red-bg) 4px, var(--dm-red-bg-2) 4px, var(--dm-red-bg-2) 8px) !important;
+  border-color: var(--dm-red-strong) !important;
+  color: var(--dm-red) !important;
 }
-html.dark-mode :is(ul.cal li.nwday, ul.cal li.sunday, ul.cal li.saturday) { background-color: #1b1c1e; }
-html.dark-mode ul.cal li.calbody.week-end { background-color: #1b1c1e !important; }
-html.dark-mode .holiday-badge { background-color: #322226 !important; color: #ff7b72 !important; border-color: #5c2b2f !important; }
-html.dark-mode :is(.calendar-status-legend .legend-label, .calendar-filter-toolbar label, .weekly-hours-total, .hours-total) { color: #c0c2c7 !important; }
-html.dark-mode .abbr-day { color: #969aa1 !important; }
-html.dark-mode .calendar-badge { background: #191a1c; border-color: #3f4248; }
-html.dark-mode .calendar-badge .day { color: #d2d4d8; }
-html.dark-mode :is(.appointment-dates, .quick-action-label) { color: #aaadb4; }
-html.dark-mode .calendar-add-call-out:hover { color: #d2d4d8; }
-html.dark-mode table.appointment-statuses tr.appointment-status-move td { background: #342e1f; }
-html.dark-mode table.appointment-statuses .appointment-status-count { color: #969aa1; }
+html.dark-mode :is(ul.cal li.nwday, ul.cal li.sunday, ul.cal li.saturday) { background-color: var(--dm-card); }
+html.dark-mode ul.cal li.calbody.week-end { background-color: var(--dm-card) !important; }
+html.dark-mode .holiday-badge { background-color: var(--dm-red-bg) !important; color: var(--dm-red) !important; border-color: var(--dm-red-border) !important; }
+html.dark-mode :is(.calendar-status-legend .legend-label, .calendar-filter-toolbar label, .weekly-hours-total, .hours-total) { color: var(--dm-text-2) !important; }
+html.dark-mode .abbr-day { color: var(--dm-muted) !important; }
+html.dark-mode .calendar-badge { background: var(--dm-card); border-color: var(--dm-border); }
+html.dark-mode .calendar-badge .day { color: var(--dm-text); }
+html.dark-mode :is(.appointment-dates, .quick-action-label) { color: var(--dm-text-3); }
+html.dark-mode .calendar-add-call-out:hover { color: var(--dm-text); }
+html.dark-mode table.appointment-statuses tr.appointment-status-move td { background: var(--dm-yellow-bg); }
+html.dark-mode table.appointment-statuses .appointment-status-count { color: var(--dm-muted); }
 @media screen and (max-width: 768px) {
-  html.dark-mode table.cal td { background: #1e1f20; border-color: #35373c !important; }
+  html.dark-mode table.cal td { background: var(--dm-surface); border-color: var(--dm-border-soft) !important; }
 }
 
 /* stopwatch: the issue's Start/Stop tracking links */
-html.dark-mode a.stopwatch_issue_timer[href$="/timer/stop"] { color: #f85149; }
-html.dark-mode a.stopwatch_issue_timer[href$="/timer/start"] { color: #3fb950; }
+html.dark-mode a.stopwatch_issue_timer[href$="/timer/stop"] { color: var(--dm-red-strong); }
+html.dark-mode a.stopwatch_issue_timer[href$="/timer/start"] { color: var(--dm-green); }
 @media (max-width: 899px) {
-  html.dark-mode a.stopwatch_issue_timer[href$="/timer/stop"] { background-color: #322226; border-color: #f85149; }
-  html.dark-mode a.stopwatch_issue_timer[href$="/timer/start"] { background-color: #1c3329; border-color: #3fb950; }
+  html.dark-mode a.stopwatch_issue_timer[href$="/timer/stop"] { background-color: var(--dm-red-bg); border-color: var(--dm-red-strong); }
+  html.dark-mode a.stopwatch_issue_timer[href$="/timer/start"] { background-color: var(--dm-green-bg); border-color: var(--dm-green); }
 }
 
 /* redmine_qbo_reminders */
-html.dark-mode :is(.appointment-reminder em, table.reminders-recent td.status em, table.reminders-recent .reminder-failed) { color: #ff7b72; }
-html.dark-mode table.reminders-recent .reminder-sent { color: #3fb950; }
+html.dark-mode :is(.appointment-reminder em, table.reminders-recent td.status em, table.reminders-recent .reminder-failed) { color: var(--dm-red); }
+html.dark-mode table.reminders-recent .reminder-sent { color: var(--dm-green); }
 
 /* redmine_qbo_vehicles */
-html.dark-mode .estimate-vehicle-unmatched { color: #f6a066 !important; }
+html.dark-mode .estimate-vehicle-unmatched { color: var(--dm-orange) !important; }
 
 /* redmine_easy_notes */
 html.dark-mode #easy-notes input.easy-notes-input { background-color: var(--oc-white); color: var(--oc-gray-9); }
 
 /* redmine_qbo_vehicles */
-html.dark-mode .label-sub { color: #969aa1; }
+html.dark-mode .label-sub { color: var(--dm-muted); }
 
 /* redmine_issue_templates */
 html.dark-mode .box-white,
-html.dark-mode div.issue_template { background-color: #1e1f20; }
-html.dark-mode fieldset.issue { background-color: #191a1c; }
+html.dark-mode div.issue_template { background-color: var(--dm-surface); }
+html.dark-mode fieldset.issue { background-color: var(--dm-card); }
 
 /* The dark "Are you sure?" dialog (dark_mode.js), in place of the browser's bright one */
 dialog.dark-mode-confirm {
   min-width: 320px;
   max-width: min(90vw, 480px);
   padding: 0;
-  border: 1px solid #3f4248;
+  border: 1px solid var(--dm-border);
   border-radius: 8px;
-  background: #1e1f20;
-  color: #d2d4d8;
+  background: var(--dm-surface);
+  color: var(--dm-text);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   font-size: 1rem;
 }
@@ -483,20 +520,20 @@ dialog.dark-mode-confirm p { margin: 0; padding: 20px 20px 16px; white-space: pr
   justify-content: flex-end;
   gap: 8px;
   padding: 12px 16px;
-  border-top: 1px solid #3f4248;
-  background: #1b1c1e;
+  border-top: 1px solid var(--dm-border);
+  background: var(--dm-card);
   border-radius: 0 0 8px 8px;
 }
 .dark-mode-confirm-buttons button {
   min-width: 80px;
   padding: 6px 14px;
-  border: 1px solid #3f4248;
+  border: 1px solid var(--dm-border);
   border-radius: 4px;
-  background: #2c2e32;
-  color: #d2d4d8;
+  background: var(--dm-raised);
+  color: var(--dm-text);
   font: inherit;
   cursor: pointer;
 }
-.dark-mode-confirm-buttons button:hover { background: #35373c; }
-.dark-mode-confirm-buttons button.dark-mode-confirm-ok { background: #4183c4; border-color: #4183c4; color: #fff; }
-.dark-mode-confirm-buttons button.dark-mode-confirm-ok:hover { background: #548fca; border-color: #548fca; }
+.dark-mode-confirm-buttons button:hover { background: var(--dm-hover); }
+.dark-mode-confirm-buttons button.dark-mode-confirm-ok { background: var(--dm-accent); border-color: var(--dm-accent); color: #fff; }
+.dark-mode-confirm-buttons button.dark-mode-confirm-ok:hover { background: var(--dm-accent-hover); border-color: var(--dm-accent-hover); }
