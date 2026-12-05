@@ -501,6 +501,22 @@ html.dark-mode .box-white,
 html.dark-mode div.issue_template { background-color: var(--dm-surface); }
 html.dark-mode fieldset.issue { background-color: var(--dm-card); }
 
+/* redmine_linkding: its colours are --ld-* variables (bookmark lists, Options menu, tag suggestions, notes, chips) */
+html.dark-mode {
+  --ld-secondary: var(--dm-muted);
+  --ld-tag: var(--dm-blue);
+  --ld-border: var(--dm-border);
+  --ld-chip: var(--dm-blue-bg);
+  --ld-chip-text: var(--dm-blue);
+  --ld-menu-bg: var(--dm-surface);
+  --ld-hover: var(--dm-hover);
+  --ld-notes-bg: var(--dm-card);
+  --ld-warn-bg: var(--dm-yellow-bg);
+  --ld-warn-border: var(--dm-yellow-border);
+  --ld-warn-text: var(--dm-yellow);
+  --ld-danger: var(--dm-red);
+}
+
 /* The dark "Are you sure?" dialog (dark_mode.js), in place of the browser's bright one */
 dialog.dark-mode-confirm {
   min-width: 320px;
