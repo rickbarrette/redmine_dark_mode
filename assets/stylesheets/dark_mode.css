@@ -401,6 +401,11 @@ html.dark-mode .qbo-estimate .qbo-button-primary:hover { background: var(--qbo-g
 html.dark-mode .qbo-estimate .qbo-button-accent { background: var(--qbo-yellow); border-color: var(--qbo-yellow); color: #393a3d; }
 html.dark-mode .qbo-estimate .qbo-button-accent:hover { background: var(--qbo-yellow-dark); border-color: var(--qbo-yellow-dark); color: #393a3d; }
 html.dark-mode .qbo-estimate-line-buttons .qbo-insert-template { background: var(--dm-raised); color: var(--dm-text); border-color: var(--dm-border-strong); }
+/* Phones: every line's boxes show a border and background, not just the row being worked on */
+@media (max-width: 699px) {
+  html.dark-mode .qbo-estimate-lines :is(input[type=text], textarea) { background: var(--dm-card); }
+  html.dark-mode .qbo-estimate-lines tr.qbo-line-subtotal { background: var(--dm-raised); }
+}
 
 /* redmine_qbo: the business report's charts read these (lighter grid lines and labels than Chart.js' own) */
 html.dark-mode { --qbo-chart-grid: rgba(255, 255, 255, 0.14); --qbo-chart-text: var(--dm-text-3); }
