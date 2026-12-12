@@ -244,6 +244,11 @@ html.dark-mode div#sticky-issue-header { background-color: var(--oc-white); colo
 /* The box behind the tab scroll arrows, shown when tabs don't fit, e.g. Administration > Settings (white in core) */
 html.dark-mode div.tabs-buttons { background: var(--oc-white); }
 
+/* Right-click / "..." context menu on issue lists (core hard-codes a white list and white item borders; its link
+   and hover colours are Open Color, so they are already dark) */
+html.dark-mode #context-menu ul { background: var(--dm-card); border-color: var(--dm-border); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
+html.dark-mode #context-menu li:not(:hover) { border-color: transparent; }
+
 /* Text formatting toolbar: its icons are dark drawings, so the buttons are inverted (interface icons only,
    never pictures); the background and border are set so they come out as the dark ones after inverting */
 html.dark-mode .jstElements button {
