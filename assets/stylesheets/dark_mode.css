@@ -244,6 +244,9 @@ html.dark-mode div#sticky-issue-header { background-color: var(--oc-white); colo
 /* The box behind the tab scroll arrows, shown when tabs don't fit, e.g. Administration > Settings (white in core) */
 html.dark-mode div.tabs-buttons { background: var(--oc-white); }
 
+/* The current page in list pagination: white on the accent, as the primary buttons (core's blue-7 is the bright link sky here) */
+html.dark-mode .pagination ul.pages li.current { background-color: var(--dm-accent); }
+
 /* Right-click / "..." context menu on issue lists (core hard-codes a white list and white item borders; its link
    and hover colours are Open Color, so they are already dark) */
 html.dark-mode #context-menu ul { background: var(--dm-card); border-color: var(--dm-border); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
@@ -377,8 +380,10 @@ html.dark-mode .qbo-field :is(label, .qbo-label),
 html.dark-mode :is(.qbo-address, .qbo-estimate-amount-value, .qbo-estimate-totals th, .qbo-estimate-lines td.qbo-line-subtotal-label) { color: var(--dm-text-2); }
 html.dark-mode .qbo-field :is(input[type=text], input[type=date], textarea) { background: var(--dm-input); color: var(--dm-text); }
 html.dark-mode .qbo-field :is(input[readonly], input[disabled]) { background: var(--dm-raised); color: var(--dm-text-2); }
-/* Locked estimates/invoices: their disabled boxes keep readable text */
-html.dark-mode .qbo-estimate-sheet[disabled] :is(input, textarea, select) { color: var(--dm-text-2); -webkit-text-fill-color: var(--dm-text-2); }
+/* Locked estimates/invoices (.qbo-locked since redmine_qbo 2026.12.23; the sheet itself was disabled before): their
+   disabled boxes keep readable text, and a locked line's boxes don't light up on hover */
+html.dark-mode :is(.qbo-locked, .qbo-estimate-sheet[disabled]) :is(input, textarea, select):disabled { color: var(--dm-text-2); -webkit-text-fill-color: var(--dm-text-2); }
+html.dark-mode .qbo-locked .qbo-estimate-lines :is(tr:hover, tr:focus-within) :is(input[type=text], textarea):disabled { background: transparent; }
 html.dark-mode .qbo-estimate-lines th { border-bottom-color: var(--dm-border); }
 html.dark-mode .qbo-estimate-lines td { border-bottom-color: var(--dm-border-soft); }
 html.dark-mode .qbo-estimate-lines :is(input[type=text], textarea) { color: var(--dm-text); }
@@ -409,6 +414,9 @@ html.dark-mode .qbo-estimate-line-buttons .qbo-insert-template { background: var
 
 /* redmine_qbo: the business report's charts read these (lighter grid lines and labels than Chart.js' own) */
 html.dark-mode { --qbo-chart-grid: rgba(255, 255, 255, 0.14); --qbo-chart-text: var(--dm-text-3); }
+
+/* redmine_qbo: Products & Services' "Yes" marks (inline green) */
+html.dark-mode span.icon.icon-ok[style*="green"] { color: var(--dm-green) !important; }
 
 /* redmine_qbo: estimate and invoice status badges, and the report's cost badges */
 html.dark-mode :is(.qbo-estimate-status, .qbo-cpi) { background: var(--dm-hover); color: var(--dm-text-2); }
@@ -478,6 +486,10 @@ html.dark-mode ul.cal li.calbody.week-end { background-color: var(--dm-card) !im
 html.dark-mode .holiday-badge { background-color: var(--dm-red-bg) !important; color: var(--dm-red) !important; border-color: var(--dm-red-border) !important; }
 html.dark-mode :is(.calendar-status-legend .legend-label, .calendar-filter-toolbar label, .weekly-hours-total, .hours-total) { color: var(--dm-text-2) !important; }
 html.dark-mode .abbr-day { color: var(--dm-muted) !important; }
+html.dark-mode .monthly-totals { color: var(--dm-text-2) !important; }
+html.dark-mode .cal .week-number.no-work-week .no-work-week-toggle { color: var(--dm-red-strong); }
+html.dark-mode table.holidays .badge { color: var(--dm-text-2) !important; }
+html.dark-mode table.holidays .badge[style] { color: var(--dm-blue) !important; }
 html.dark-mode .calendar-badge { background: var(--dm-card); border-color: var(--dm-border); }
 html.dark-mode .calendar-badge .day { color: var(--dm-text); }
 html.dark-mode :is(.appointment-dates, .quick-action-label) { color: var(--dm-text-3); }
@@ -496,6 +508,16 @@ html.dark-mode a.stopwatch_issue_timer[href$="/timer/start"] { color: var(--dm-g
   html.dark-mode a.stopwatch_issue_timer[href$="/timer/start"] { background-color: var(--dm-green-bg); border-color: var(--dm-green); }
 }
 
+/* redmine_qbo_labels: label printers' job list */
+html.dark-mode :is(table.label-jobs td.status-printed, table.label-printers .status-online) { color: var(--dm-green); }
+html.dark-mode :is(table.label-jobs td.status-failed, table.label-jobs td.status-expired, table.label-printers .status-offline) { color: var(--dm-red); }
+
+/* redmine_about: the build badge */
+html.dark-mode .about-badge { background: var(--dm-yellow-bg); color: var(--dm-yellow); border: 1px solid var(--dm-yellow-border); }
+
+/* redmine_chat: its filled buttons take the accent, as the primary buttons (--chat-accent is the bright link sky here) */
+html.dark-mode :is(.chat-app .chat-new, .chat-app .chat-send, .chat-app .chat-start, .chat-enable-notifications) { background: var(--dm-accent); }
+
 /* redmine_qbo_reminders */
 html.dark-mode :is(.appointment-reminder em, table.reminders-recent td.status em, table.reminders-recent .reminder-failed) { color: var(--dm-red); }
 html.dark-mode table.reminders-recent .reminder-sent { color: var(--dm-green); }
@@ -508,11 +530,28 @@ html.dark-mode #easy-notes input.easy-notes-input { background-color: var(--oc-w
 
 /* redmine_qbo_vehicles */
 html.dark-mode .label-sub { color: var(--dm-muted); }
+html.dark-mode .vehicle-list .vehicle-details { color: var(--dm-muted); }
+html.dark-mode .vehicle-list .vehicle-details b { color: var(--dm-text-3); }
 
 /* redmine_issue_templates */
 html.dark-mode .box-white,
 html.dark-mode div.issue_template { background-color: var(--dm-surface); }
 html.dark-mode fieldset.issue { background-color: var(--dm-card); }
+html.dark-mode :is(.template_box, .template_tooltip_wrapper, .template_tooltip_wrapper:hover, #field_information) { color: var(--dm-text-2); }
+html.dark-mode :is(.template_box, div.issue_template) { border-color: var(--dm-border); }
+html.dark-mode table.list.template_list { border-color: var(--dm-border); }
+html.dark-mode .issue_template.help_content { color: var(--dm-red); }
+html.dark-mode .non_project_tracker { color: var(--dm-red); }
+html.dark-mode :is(option.inherited, option.global) { background-color: var(--dm-yellow-bg); color: var(--dm-yellow); }
+html.dark-mode a.template_tooltip { filter: invert(.85); }
+html.dark-mode .template_tooltip_wrapper :is(.template_tooltip_body) { background-color: var(--dm-card); border-color: var(--dm-border); color: var(--dm-text); }
+html.dark-mode .template_tooltip_wrapper .template_tooltip_body .title { color: var(--dm-muted); }
+html.dark-mode a.icon-help .tooltip-area { background-color: var(--dm-card); border-color: var(--dm-border); color: var(--dm-text); }
+html.dark-mode #template_status-area .flash_message { background-color: var(--dm-blue-bg); border-color: var(--dm-border); color: var(--dm-blue); }
+html.dark-mode .popup { background: var(--dm-surface); border-color: var(--dm-border); color: var(--dm-text); }
+html.dark-mode .popup h2 { background-color: var(--dm-raised); color: var(--dm-text-strong); }
+html.dark-mode .popup .close { color: var(--dm-muted); }
+html.dark-mode .overlay { background: rgba(0, 0, 0, .55); }
 
 /* redmine_linkding: its colours are --ld-* variables (bookmark lists, Options menu, tag suggestions, notes, chips) */
 html.dark-mode {
